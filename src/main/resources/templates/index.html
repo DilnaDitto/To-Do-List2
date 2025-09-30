@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: #FFD3D6; }
+        .completed-task { text-decoration: line-through; color: #FFC6CA; }
+        .card { border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title text-center mb-0">📝 My To-Do List</h1>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-end mb-3">
+                <a th:href="@{/new}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New Task
+                </a>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li th:each="item : ${todoItems}" class="list-group-item d-flex justify-content-between align-items-center">
+                    
+                    <div class="d-flex align-items-center">
+                        <a th:href="@{/toggle/{id}(id=${item.id})}" class="me-3 fs-4 text-decoration-none">
+                           <i th:class="${item.completed} ? 'fa-regular fa-square-check text-success' : 'fa-regular fa-square'"></i>
+                        </a>
+                        <div>
+                            <span th:text="${item.task}" th:class="${item.completed} ? 'completed-task' : ''">Task Description</span>
+                            <br>
+                            <small class="text-muted" th:if="${item.dueDate != null}">
+                                <i class="far fa-calendar-alt"></i> Due: <span th:text="${#temporals.format(item.dueDate, 'dd-MMM-yyyy hh:mm a')}"></span>
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <a th:href="@{/edit/{id}(id=${item.id})}" class="btn btn-sm btn-outline-primary me-2">
+                            <i class="fas fa-pencil-alt"></i> Update
+                        </a>
+                        <a th:href="@{/delete/{id}(id=${item.id})}" class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
